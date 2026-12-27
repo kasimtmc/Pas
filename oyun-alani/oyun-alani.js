@@ -94,11 +94,19 @@ function renklendir() {
 }
 
 function boyutlandir() {
-  kod.style.height = "auto";
+  // Yükseklik ölçülmez, satır sayısından hesaplanır: düzenleyici görünmezken
+  // ölçülen yükseklik 0 çıkar ve kodun görünen kısmın altı kaybolurdu.
+  const stil = getComputedStyle(kod);
+  const satirSayisi = kod.value.split("\n").length;
+  const yukseklik = satirSayisi * parseFloat(stil.lineHeight) + parseFloat(stil.paddingTop) + parseFloat(stil.paddingBottom);
+  // Kısa kodda da bütün alan tıklanabilsin.
+  kod.style.height = `${Math.max(yukseklik, $("duzenleyici").clientHeight)}px`;
   kod.style.width = "100%";
-  kod.style.height = `${kod.scrollHeight}px`;
   if (kod.scrollWidth > kod.clientWidth) kod.style.width = `${kod.scrollWidth}px`;
 }
+
+// Genişlik ölçülerek bulunur; düzenleyici görünür olunca ya da boyutu değişince yeniden ölçülür.
+new ResizeObserver(boyutlandir).observe($("duzenleyici"));
 
 let renklendirmeBekliyor = false;
 function degisti() {
