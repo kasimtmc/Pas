@@ -442,6 +442,10 @@ const DERLEYICI: &[(&str, &str)] = &[
     ("field `{}` is never read", "`{0}` alanı hiç okunmamış"),
     ("constant `{}` is never used", "`{0}` sabiti hiç kullanılmamış"),
     ("unused `{}` that must be used", "kullanılması gereken `{0}` değeri kullanılmamış"),
+    (
+        "if you wish to disregard this recommendation, use `{}` to ignore the value",
+        "bu uyarıyı önemsemiyorsan değeri yok saymak için `{0}` yaz",
+    ),
     ("field in this struct", "bu yapıdaki alan"),
     ("fields in this struct", "bu yapıdaki alanlar"),
     ("field in this variant", "bu seçenekteki alan"),
@@ -853,6 +857,16 @@ mod testler {
         assert_eq!(
             derleyici_mesajini_cevir("consider adding a `main` function to `src/main.rs`"),
             "`src/main.rs` dosyasına bir `işlev ana() { … }` eklemelisin"
+        );
+    }
+
+    #[test]
+    fn rust_1_101_sonuc_yok_sayma_onerisi() {
+        assert_eq!(
+            derleyici_mesajini_cevir(
+                "if you wish to disregard this recommendation, use `let _ = ...` to ignore the value"
+            ),
+            "bu uyarıyı önemsemiyorsan değeri yok saymak için `tanımla _ = ...` yaz"
         );
     }
 
